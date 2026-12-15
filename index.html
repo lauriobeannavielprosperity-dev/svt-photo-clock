@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1a73e8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Clock In" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>Photo Clock In / Out</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 480px; margin: 1.5rem auto; padding: 0 1rem; color: #1f2937; }
@@ -56,6 +61,11 @@
         document.getElementById("pcBlockMsg").style.display = "block";
       }
     })();
+
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
 
     let lastStampedDataUrl = "";
     let lastFileName = "attendance_photo.jpg";
