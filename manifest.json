@@ -1,6 +1,6 @@
 {
   "name": "Photo Clock In / Out",
-  "short_name": "Clock In",
+  "short_name": "SVT Clock In",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
